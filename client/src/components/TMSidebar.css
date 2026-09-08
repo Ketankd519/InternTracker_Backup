@@ -1,203 +1,411 @@
-   /* TEACHER SIDEBAR */
-.teacher-sidebar {
-  width: 250px;
-  min-width: 250px;
-  min-height: 100vh;
-  background: #0f172a;
-  color: #fff;
-  padding: 25px 20px;
-  box-sizing: border-box;
+/* ==========================================================================
+   TMSidebar.css - Modern Responsive Sidebar & Layout System
+   Supports Desktop Docked Sidebar + Mobile Off-Canvas App Drawer
+   ========================================================================== */
+
+/* Prevent body scrolling when mobile drawer is open */
+body.stm-scroll-locked {
+  overflow: hidden !important;
+  touch-action: none;
 }
 
-   /* SIDEBAR HEADER */
-.teacher-sidebar-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.teacher-sidebar-header h2 {
-  margin: 0;
-  font-size: 24px;
-  color: #fff;
-}
-
-.teacher-sidebar-header p {
-  margin: 7px 0 0;
-  font-size: 15px;
-  color: #cbd5e1;
-}
-
-   /* SIDEBAR MENU */
-.teacher-sidebar-menu {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.teacher-sidebar-menu li {
-  margin-bottom: 12px;
-}
-
-   /* SIDEBAR LINK */
-.teacher-sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  text-decoration: none;
-  color: #fff;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: #1e293b;
-  transition: 0.3s;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-/* Hover */
-.teacher-sidebar-link:hover {
-  background: #2563eb;
-}
-
-/* Active */
-.teacher-sidebar-link.active {
-  background: #2563eb;
-  color: #fff;
-}
-
-   /* ICON */
-.teacher-sidebar-icon {
-  width: 25px;
-  text-align: center;
-  font-size: 18px;
-}
-
-   /* DISABLED MENU */
-.teacher-sidebar-link.disabled {
-  background: #1e293b;
-  color: #64748b;
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-/* Don't change disabled item on hover */
-.teacher-sidebar-link.disabled:hover {
-  background: #1e293b;
-  color: #64748b;
-}
-
-   /* COMING SOON LABEL */
-.sidebar-coming-soon {
-  margin-left: auto;
-  font-size: 10px;
-  color: #94a3b8;
-  background: #334155;
-  padding: 3px 6px;
-  border-radius: 4px;
-  text-transform: uppercase;
-}
-
-.admin-layout {
-  display: flex;
-  width: 100%;
-  min-height: 100vh;
-}
-
-.admin-content {
-  flex: 1;
-  min-width: 0;
-}
-
-   /* RESPONSIVE */
-@media (max-width: 768px) {
-  .teacher-sidebar {
-    width: 100%;
-    min-width: 100%;
-    min-height: auto;
-    padding: 15px;
-  }
-
-  .teacher-sidebar-menu {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-  }
-
-  .teacher-sidebar-menu li {
-    margin-bottom: 0;
-    flex-shrink: 0;
-  }
-
-  .teacher-sidebar-link {
-    width: auto;
-    white-space: nowrap;
-  }
-}
-
-   /* MANAGER / TEACHER MAIN LAYOUT */
-.manager-layout {
-  display: flex;
+/* ==========================================================================
+   UNIFIED LAYOUTS (Admin, Manager, Student, Teacher)
+   ========================================================================== */
+.admin-layout,
+.manager-layout,
+.student-layout,
+.teacher-layout {
+  display: flex !important;
   flex-direction: row;
   width: 100%;
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  align-items: stretch;
-}
-
-   /* SIDEBAR INSIDE MANAGER LAYOUT */
-.manager-layout .teacher-sidebar {
-  width: 250px;
-  min-width: 250px;
-  height: 100vh;
-  min-height: 100vh;
   box-sizing: border-box;
-  flex-shrink: 0;
-  position: sticky;
-  top: 0;
-  align-self: flex-start;
+  background: #f1f5f9;
+  position: relative;
 }
 
-
-   /* MANAGER MAIN CONTENT */
-.manager-content {
+/* Content wrappers */
+.admin-content,
+.manager-content,
+.student-content,
+.teacher-main-content {
   flex: 1;
   min-width: 0;
+  width: auto;
   min-height: 100vh;
   box-sizing: border-box;
   padding: 30px;
   background: #f1f5f9;
 }
 
-   /* REMOVE UNWANTED BODY SPACING */
-html,
-body,
-#root {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
+/* ==========================================================================
+   MOBILE LAYOUT ADJUSTMENT (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Responsive layout adjustment on mobile */
+  .admin-layout,
+  .manager-layout,
+  .student-layout,
+  .teacher-layout {
+    flex-direction: column !important;
+  }
+
+  .admin-content,
+  .manager-content,
+  .student-content,
+  .teacher-main-content {
+    width: 100% !important;
+    padding: 20px 16px;
+  }
 }
 
-   /* MOBILE */
+/* ==========================================================================
+   MOBILE BACKDROP OVERLAY
+   ========================================================================== */
+.stm-sidebar-backdrop {
+  display: none;
+}
+
 @media (max-width: 768px) {
-
-  .manager-layout {
-    flex-direction: column;
+  .stm-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
   }
 
-  .manager-layout .teacher-sidebar {
-    width: 100%;
-    min-width: 100%;
-    height: auto;
-    min-height: auto;
-    position: relative;
+  .stm-sidebar-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+/* ==========================================================================
+   ROLE BADGES
+   ========================================================================== */
+.stm-role-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: #2563eb;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stm-role-badge.sidebar-badge {
+  font-size: 10px;
+  padding: 2px 7px;
+}
+
+/* ==========================================================================
+   SIDEBAR ASIDE (Desktop: Sticky Sidebar, Mobile: Off-Canvas Drawer)
+   ========================================================================== */
+.stm-sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  border-right: 1px solid #1e293b;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Sidebar Header */
+.stm-sidebar-header {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.stm-sidebar-brand-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.stm-sidebar-brand {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.stm-sidebar-subtitle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.stm-sidebar-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.stm-sidebar-close {
+  display: none; /* Hidden on desktop */
+}
+
+/* Sidebar Navigation */
+.stm-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.stm-sidebar-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.stm-sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stm-sidebar-nav::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.stm-sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stm-sidebar-item {
+  margin: 0;
+  padding: 0;
+}
+
+/* Sidebar Links */
+.stm-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  min-height: 46px;
+  cursor: pointer;
+  position: relative;
+}
+
+.stm-sidebar-link:hover {
+  background: #2563eb;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.stm-sidebar-link.active {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.stm-sidebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.stm-sidebar-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Disabled menu item with 'Soon' badge */
+.stm-sidebar-link.disabled {
+  background: #151f30;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.stm-sidebar-link.disabled:hover {
+  background: #151f30;
+  color: #64748b;
+  transform: none;
+}
+
+.sidebar-coming-soon {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: #334155;
+  padding: 3px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Sidebar Footer (User info & quick logout) */
+.stm-sidebar-footer {
+  padding: 14px;
+  border-top: 1px solid #1e293b;
+  background: #0b1120;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.stm-sidebar-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1e293b;
+}
+
+.stm-sidebar-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stm-sidebar-user-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+.stm-sidebar-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stm-sidebar-user-role {
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: capitalize;
+}
+
+.stm-sidebar-logout-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.stm-sidebar-logout-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ==========================================================================
+   MOBILE OFF-CANVAS DRAWER BEHAVIOR (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .stm-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 290px;
+    max-width: 84vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 1100;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
   }
 
-  .manager-content {
-    width: 100%;
-    padding: 20px;
+  .stm-sidebar.open {
+    transform: translateX(0);
+    box-shadow: 14px 0 35px rgba(0, 0, 0, 0.55);
+  }
+
+  .stm-sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #1e293b;
+    color: #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .stm-sidebar-close:hover {
+    background: #334155;
+    color: #ffffff;
+  }
+
+  .stm-sidebar-close:active {
+    transform: scale(0.95);
+  }
+
+  .stm-sidebar-link {
+    min-height: 48px; /* Enhanced touch target on mobile phones */
+    font-size: 15px;
   }
 }

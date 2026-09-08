@@ -9,7 +9,6 @@
    /* TEACHER MAIN CONTENT */
   .teacher-main-content {
     flex: 1;
-    width: calc(100% - 250px);
     min-width: 0;
     min-height: 100vh;
     padding: 30px;
@@ -1445,55 +1444,702 @@
     }
   }
   
-   /* RESPONSIVE - TABLET */
-  @media (max-width: 900px) {
+/* =========================================
+   TEACHER PROFILE RESPONSIVE
+========================================= */
 
-    .teacher-profile-page {
-      padding: 25px 20px 50px;
-    }
+/* TABLET */
+@media (max-width: 900px) {
 
-    .teacher-profile-container {
-      padding: 30px 25px;
-    }
-
-    .teacher-profile-form-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .teacher-profile-form-group.full-width {
-      grid-column: auto;
-    }
+  .teacher-profile-page {
+    padding: 25px 20px 50px;
   }
 
-   /* RESPONSIVE - MOBILE */
-  @media (max-width: 600px) {
-
-    .teacher-profile-page {
-      padding: 20px 15px 40px;
-    }
-
-    .teacher-profile-container {
-      padding: 22px 18px;
-      border-radius: 12px;
-    }
-
-    .teacher-profile-page .profile-page-header h1 {
-      font-size: 29px;
-    }
-
-    .teacher-profile-page .profile-page-header p {
-      font-size: 16px;
-    }
-
-    .teacher-profile-section h2 {
-      font-size: 23px;
-    }
-
-    .teacher-profile-form-grid {
-      gap: 18px;
-    }
-
-    .teacher-profile-save-btn {
-      width: 100%;
-    }
+  .teacher-profile-container {
+    padding: 30px 25px;
   }
+
+  /* Keep all profile fields in ONE column */
+  .teacher-profile-form-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .teacher-profile-form-group {
+    width: 100%;
+  }
+
+  /* Keep inputs large and comfortable */
+  .teacher-profile-form-group input,
+  .teacher-profile-form-group select {
+    width: 100%;
+    min-width: 280px;
+    height: 52px;
+    font-size: 16px;
+  }
+
+  .teacher-profile-form-group.full-width {
+    grid-column: auto;
+  }
+
+  /* Larger signature preview */
+  .teacher-signature-preview {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .teacher-signature-upload input[type="file"] {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+  .teacher-profile-page {
+    padding: 20px 15px 40px;
+  }
+
+  .teacher-profile-container {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+
+  .teacher-profile-page .profile-page-header h1 {
+    font-size: 29px;
+  }
+
+  .teacher-profile-page .profile-page-header p {
+    font-size: 16px;
+  }
+
+  .teacher-profile-section h2 {
+    font-size: 23px;
+  }
+
+  .teacher-profile-form-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .teacher-profile-save-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   TEACHER PROFILE - FINAL RESPONSIVE FIX
+   ========================================================= */
+
+/* Prevent profile elements from creating horizontal overflow */
+.teacher-profile-page,
+.teacher-profile-container,
+.teacher-profile-section,
+.teacher-profile-form-grid,
+.teacher-profile-form-group,
+.teacher-signature-section,
+.teacher-signature-upload,
+.teacher-signature-instructions {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   TEACHER PROFILE - SIGNATURE SECTION
+   ========================================================= */
+
+.teacher-signature-section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+
+/* LEFT - SIGNATURE UPLOAD */
+
+.teacher-signature-upload {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.teacher-signature-upload label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   SIGNATURE PREVIEW
+   MUST MAINTAIN 1599 : 662 RATIO
+   ========================================================= */
+
+.teacher-signature-preview {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1599 / 662;
+
+  border: 2px dashed #d4af37;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  background: #ffffff;
+
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+
+/* SIGNATURE IMAGE */
+
+.teacher-signature-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* NO SIGNATURE */
+
+.teacher-signature-preview span {
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* FILE INPUT */
+
+.teacher-signature-upload input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* RECOMMENDED FORMAT */
+
+.teacher-signature-upload small {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   IMPORTANT SIGNATURE GUIDELINE TEXT
+   ========================================================= */
+
+.teacher-signature-instructions-IMP {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-top: 28px;
+  padding: 12px 15px;
+
+  background: #f8fafc;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+
+  /* IMPORTANT - remove nowrap */
+  white-space: normal;
+
+  overflow-wrap: break-word;
+  word-break: normal;
+
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+
+  box-sizing: border-box;
+}
+
+.teacher-signature-instructions-IMP strong {
+  color: #1e3a8a;
+  margin-right: 6px;
+}
+
+
+/* =========================================================
+   RIGHT - SIGNATURE GUIDELINES
+   ========================================================= */
+
+.teacher-signature-instructions {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-top: 28px;
+  padding: 16px 18px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+.teacher-signature-instructions strong {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #1e293b;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   SIGNATURE GUIDELINE IMAGE
+   ========================================================= */
+
+.signature-sample-image {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-top: 18px;
+  padding-top: 15px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.signature-sample-image img {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  height: auto;
+
+  margin: 0 auto;
+
+  border: none;
+  border-radius: 0;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   PROFILE FORM - PREVENT INPUT OVERFLOW
+   ========================================================= */
+
+.teacher-profile-form-grid {
+  width: 100%;
+  min-width: 0;
+}
+
+.teacher-profile-form-grid > * {
+  min-width: 0;
+}
+
+.teacher-profile-form-group {
+  width: 100%;
+  min-width: 0;
+}
+
+.teacher-profile-form-group input,
+.teacher-profile-form-group select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .teacher-profile-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 20px 50px;
+    box-sizing: border-box;
+  }
+
+  .teacher-profile-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 25px;
+    box-sizing: border-box;
+  }
+
+  .teacher-profile-form-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .teacher-profile-form-group input,
+  .teacher-profile-form-group select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 52px;
+  }
+
+  .teacher-signature-section {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 24px;
+  }
+
+  .teacher-signature-preview {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .teacher-signature-upload input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .teacher-signature-instructions {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .signature-sample-image {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .signature-sample-image img {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .teacher-profile-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 12px 40px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .teacher-profile-page .profile-page-header {
+    width: 100%;
+    margin-bottom: 22px;
+  }
+
+  .teacher-profile-page .profile-page-header h1 {
+    font-size: 29px;
+    line-height: 1.25;
+  }
+
+  .teacher-profile-page .profile-page-header p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+
+  /* MAIN CARD */
+
+  .teacher-profile-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 16px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+
+  /* SECTIONS */
+
+  .teacher-profile-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 5px 0 25px;
+    margin-bottom: 25px;
+  }
+
+  .teacher-profile-section h2 {
+    width: 100%;
+    font-size: 23px;
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+
+
+  /* ONE COLUMN */
+
+  .teacher-profile-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 20px;
+  }
+
+
+  /* FORM GROUP */
+
+  .teacher-profile-form-group {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+
+  /* LABEL */
+
+  .teacher-profile-form-group label {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+
+  /* INPUTS */
+
+  .teacher-profile-form-group input,
+  .teacher-profile-form-group select {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: 52px;
+
+    padding: 0 14px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =====================================================
+     SIGNATURE SECTION
+     ===================================================== */
+
+  .teacher-signature-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 24px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* SIGNATURE BOX */
+
+  .teacher-signature-preview {
+    display: flex;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    /*
+      KEEP EXACT 1599 : 662 RATIO
+    */
+    aspect-ratio: 1599 / 662;
+
+    box-sizing: border-box;
+  }
+
+
+  /* SIGNATURE IMAGE */
+
+  .teacher-signature-preview img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+  }
+
+
+  /* FILE INPUT */
+
+  .teacher-signature-upload input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+
+
+  /* IMPORTANT GUIDELINE */
+
+  .teacher-signature-instructions-IMP {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin-top: 24px;
+
+    padding: 12px 12px;
+
+    font-size: 12.5px;
+    line-height: 1.6;
+
+    white-space: normal;
+
+    overflow-wrap: break-word;
+    word-break: normal;
+
+    box-sizing: border-box;
+  }
+
+
+  /* RIGHT GUIDELINE CARD */
+
+  .teacher-signature-instructions {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin-top: 0;
+
+    padding: 14px 12px;
+
+    font-size: 12.5px;
+    line-height: 1.5;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+  }
+
+
+  /* GUIDELINE TITLE */
+
+  .teacher-signature-instructions strong {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+
+  /* GUIDELINE IMAGE */
+
+  .signature-sample-image {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    margin-top: 14px;
+    padding-top: 8px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .signature-sample-image img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+  }
+
+
+  /* SAVE BUTTON */
+
+  .teacher-profile-save-btn {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .teacher-profile-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .teacher-profile-container {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .teacher-profile-section h2 {
+    font-size: 21px;
+  }
+
+  .teacher-profile-form-group input,
+  .teacher-profile-form-group select {
+    height: 50px;
+    font-size: 15px;
+  }
+
+  .teacher-signature-instructions-IMP,
+  .teacher-signature-instructions {
+    font-size: 12px;
+  }
+}

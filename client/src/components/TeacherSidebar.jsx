@@ -1,76 +1,58 @@
-import { NavLink } from "react-router-dom";
-import "./TMSidebar.css";
+import {
+  LayoutDashboard,
+  User,
+  GraduationCap,
+  Award,
+  FileText,
+  BarChart3,
+} from "lucide-react";
+import ResponsiveSidebar from "./ResponsiveSidebar";
 
 export default function TeacherSidebar() {
-const menuItems = [
+  const menuItems = [
     {
       name: "Dashboard",
       path: "/teacher/dashboard",
-      icon: "🏠",
+      icon: LayoutDashboard,
       disabled: false,
     },
     {
       name: "Profile",
       path: "/teacher/profile",
-      icon: "👤",
+      icon: User,
     },
     {
-      name: "view Students",
+      name: "View Students",
       path: "/teacher/students",
-      icon: "👨‍🎓",
+      icon: GraduationCap,
+      disabled: false,
+    },
+    {
+      name: "Certificates",
+      path: "/teacher/student-certificates",
+      icon: Award,
       disabled: false,
     },
     {
       name: "Reports",
       path: "/teacher/reports",
-      icon: "📄",
+      icon: FileText,
       disabled: true,
     },
     {
       name: "Analytics",
       path: "/teacher/analytics",
-      icon: "📊",
+      icon: BarChart3,
       disabled: true,
     },
   ];
 
   return (
-    <aside className="teacher-sidebar">
-      <div className="teacher-sidebar-header">
-        <h2>InternTrack</h2>
-        <p>Teacher Panel</p>
-       </div>
-      <ul className="teacher-sidebar-menu">
-      {menuItems.map((item) => (
-          <li key={item.name}>
-            {item.disabled ? (
-              <div className="teacher-sidebar-link disabled">
-                <span className="teacher-sidebar-icon">
-                  {item.icon}
-                </span>
-                <span>{item.name}</span>
-                <span className="sidebar-coming-soon">
-                  Soon
-                </span>
-              </div>
-            ) : (
-              <NavLink
-                to={item.path}
-                className={({ isActive }) =>
-                  isActive
-                    ? "teacher-sidebar-link active"
-                    : "teacher-sidebar-link"
-                }
-              >
-                <span className="teacher-sidebar-icon">
-                  {item.icon}
-                </span>
-                <span>{item.name}</span>
-              </NavLink>
-            )}
-          </li>
-        ))}
-      </ul>
-    </aside>
+    <ResponsiveSidebar
+      brandTitle="InternTrack"
+      panelTitle="Teacher Panel"
+      roleBadge="Teacher"
+      menuItems={menuItems}
+    />
   );
 }

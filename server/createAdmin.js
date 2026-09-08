@@ -10,9 +10,9 @@ const createAdmin = async () => {
 
     console.log("MongoDB connected");
 
-    const adminEmail = "admin@interntrack.com";
+    const adminName = "Master Admin";
+    const adminEmail = "admin@master.com";
     const adminPassword = "Admin@123";
-    const adminName = "InternTrack Admin";
 
     const existingAdmin = await User.findOne({ email: adminEmail });
 

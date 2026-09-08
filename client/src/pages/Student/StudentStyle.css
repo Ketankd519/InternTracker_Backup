@@ -1,14 +1,15 @@
    /* STUDENT LAYOUT */
     .student-layout{
-    display:grid;
-    grid-template-columns:260px 1fr;
-    min-height:calc(100vh - 130px);
+    display:flex;
+    flex-direction:row;
+    min-height:100vh;
     background:#eef2f7;
     }
 
     .student-content{
     padding:30px;
     overflow:auto;
+    flex-grow:1;
     }
 
    /* STUDENT SIDEBAR */
@@ -594,6 +595,60 @@
         margin-top:15px;
     }
 
+    /* ==========================================
+        WEEKLY REPORT TABLE RESPONSIVE
+        ========================================== */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .reports-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        .reports-table th,
+        .reports-table td {
+            white-space: normal;
+        }
+
+        /* Keep important table content readable */
+        .reports-table th {
+            white-space: nowrap;
+        }
+
+        .report-description {
+            min-width: 220px;
+            max-width: 350px;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            .reports-table {
+                min-width: 900px;
+            }
+
+            .reports-table th,
+            .reports-table td {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+        }
+
     @media(max-width:768px){
 
         .profile-grid{
@@ -618,16 +673,9 @@
         }
     }
 
-        @media(max-width:900px){
-
-        .student-layout{
-        grid-template-columns:1fr;
-        }
-
-        .student-content{
-        padding:20px;
-        }
-    }
+    /* ==========================================
+       STUDENT LAYOUT RESPONSIVE (Unified in TMSidebar.css)
+       ========================================== */
 
     @media(max-width:768px){
 

@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { SidebarProvider } from './context/SidebarContext';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -53,7 +54,8 @@ import './App.css';
 function App() {
   return (
     <AuthProvider>
-      <Navbar />
+      <SidebarProvider>
+        <Navbar />
         <Routes>
           
           //HOME ROUTES
@@ -110,7 +112,8 @@ function App() {
           </Route>
           
         </Routes>
-      <Footer />
+        <Footer />
+      </SidebarProvider>
     </AuthProvider>
   );
 }

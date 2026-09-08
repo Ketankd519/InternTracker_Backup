@@ -357,41 +357,59 @@ function getSignatureUrl(signature) {
               />
             </div>
 
-            {/* <div className="teacher-signature-section"> */}
-              <div className="teacher-signature-upload">
-                <label htmlFor="signature">Teacher Signature</label>
-                  <div className="teacher-signature-preview">
-                    {formData.signature ? (
-                    <img src={formData.signature instanceof File
-                          ? URL.createObjectURL(formData.signature)
-                          : getSignatureUrl(formData.signature)
-                      }
-                      alt="Teacher Signature"
-                    />
-                    ) : (
-                      <span>No signature uploaded</span>
-                    )}
-                  </div>
-                  <input
-                    type="file" id="signature" name="signature"
-                    accept="image/jpeg,image/jpg,image/png"
-                    onChange={handleChange} required
-                  />
-                  <small>Recommended format: PNG (transparent background).</small>
-                <div className="teacher-signature-instructions-IMP">
-                  <strong>Signature Guidelines:</strong>
-                     ✍️ Use a 0.7–1.0 mm black/dark-blue pen, remove the<br/> background,
-                     and upload a clear transparent PNG. This signature will be displayed<br/> on the certificate.
-                </div>
-            </div>
-          <div className="teacher-signature-instructions">
-            <strong>Signature Guidelines:</strong>
-              <div className="signature-sample-image">
-                <img src="/images/signature-guidelines.png"
-                  alt="Accepted and Not Accepted signature examples"
-                />
-              </div>
-        </div>
+<div className="teacher-signature-section">
+
+  <div className="teacher-signature-upload">
+    <label htmlFor="signature">Teacher Signature</label>
+
+    <div className="teacher-signature-preview">
+      {formData.signature ? (
+        <img
+          src={
+            formData.signature instanceof File
+              ? URL.createObjectURL(formData.signature)
+              : getSignatureUrl(formData.signature)
+          }
+          alt="Teacher Signature"
+        />
+      ) : (
+        <span>No signature uploaded</span>
+      )}
+    </div>
+
+    <input
+      type="file"
+      id="signature"
+      name="signature"
+      accept="image/jpeg,image/jpg,image/png"
+      onChange={handleChange}
+      required
+    />
+
+    <small>
+      Recommended format: PNG (transparent background).
+    </small>
+
+    <div className="teacher-signature-instructions-IMP">
+      <strong>Signature Guidelines:</strong>
+      ✍️ Use a 0.7–1.0 mm black/dark-blue pen, remove the background,
+      and upload a clear transparent PNG. This signature will be displayed
+      on the certificate.
+    </div>
+  </div>
+
+  <div className="teacher-signature-instructions">
+    <strong>Signature Guidelines:</strong>
+
+    <div className="signature-sample-image">
+      <img
+        src="/images/signature-guidelines.png"
+        alt="Accepted and Not Accepted signature examples"
+      />
+    </div>
+  </div>
+
+</div>
     </div>
 </div>
 

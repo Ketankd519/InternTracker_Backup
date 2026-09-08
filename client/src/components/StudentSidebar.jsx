@@ -1,58 +1,53 @@
-import { NavLink } from "react-router-dom";
+import {
+  LayoutDashboard,
+  User,
+  Briefcase,
+  FileText,
+  TrendingUp,
+  Award,
+} from "lucide-react";
+import ResponsiveSidebar from "./ResponsiveSidebar";
 
 export default function StudentSidebar() {
   const menuItems = [
     {
       name: "Dashboard",
       path: "/student/dashboard",
-      icon: "🏠",
+      icon: LayoutDashboard,
     },
     {
       name: "Profile",
       path: "/student/profile",
-      icon: "👤",
+      icon: User,
     },
     {
       name: "Internship",
       path: "/student/internship",
-      icon: "📝",
+      icon: Briefcase,
     },
     {
       name: "Weekly Report",
       path: "/student/weekly-report",
-      icon: "📄",
+      icon: FileText,
     },
     {
       name: "Progress",
       path: "/student/progress",
-      icon: "📊",
+      icon: TrendingUp,
     },
     {
       name: "Certificate",
       path: "/student/certificate",
+      icon: Award,
     },
   ];
 
   return (
-    <aside className="student-sidebar">
-      <div className="sidebar-header">
-        <h2>Student Panel</h2>
-      </div>
-
-      <ul className="sidebar-menu">
-        {menuItems.map((item) => (
-          <li key={item.path}>
-            <NavLink
-              to={item.path}
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active-link" : "sidebar-link"
-              }
-            >
-              {item.name}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </aside>
+    <ResponsiveSidebar
+      brandTitle="InternTrack"
+      panelTitle="Student Panel"
+      roleBadge="Student"
+      menuItems={menuItems}
+    />
   );
 }
